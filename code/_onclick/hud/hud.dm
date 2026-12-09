@@ -51,8 +51,6 @@
 	var/atom/movable/screen/layer_up
 	var/atom/movable/screen/layer_down
 
-	var/atom/movable/screen/roll_dice
-
 	// RU-PVE ADDITION END
 
 	var/atom/movable/screen/zone_sel/zone_sel
@@ -156,8 +154,6 @@
 
 	layer_up = null
 	layer_down = null
-
-	roll_dice = null
 
 	// RU-PVE ADDITION END
 
