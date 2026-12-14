@@ -11,6 +11,7 @@
 		WEAR_HEAD = 'icons/halo/mob/humans/onmob/clothing/hats/hats_by_faction/hat_unsc.dmi'
 	)
 	var/motion_tracker = FALSE
+	light_system = DIRECTIONAL_LIGHT
 
 /obj/item/clothing/head/helmet/marine/unsc/Initialize(mapload, list/new_protection)
 	. = ..()
@@ -127,6 +128,7 @@
 /obj/item/clothing/head/helmet/marine/unsc/odst
 	name = "\improper CH381 ODST helmet"
 	desc = "An iconic helmet, designed for use by Orbital-Drop-Shock-Troopers of the UNSC's Marine Corps' Special Forces. An advanced piece of equipment featuring various benefits: a polarizing visor, VISR optical software, reinforced COM unit, fully sealed environment, and a nice black finish. Commonly defaced with crude graffiti by bored helljumpers."
+	built_in_visors = list(new /obj/item/device/helmet_visor/night_vision/halo/unsc)
 	icon_state = "odst"
 	item_state = "odst"
 
