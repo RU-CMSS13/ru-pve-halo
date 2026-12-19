@@ -3175,7 +3175,7 @@
 /turf/open/floor/almayer/redfull,
 /area/dark_was_the_night)
 "vr" = (
-/obj/structure/machinery/door/airlock/multi_tile/unsc/blast_door/glass/prop,
+/obj/structure/machinery/door/airlock/multi_tile/unsc/blast_door/glass,
 /turf/open/floor/almayer/pod_landing_floor,
 /area/dark_was_the_night/ready_bay)
 "vv" = (
@@ -3715,6 +3715,12 @@
 "zC" = (
 /turf/open/floor/almayer/pod_landing_floor,
 /area/dark_was_the_night/lower_hallway)
+"zE" = (
+/obj/structure/machinery/door/airlock/multi_tile/unsc/blast_door{
+	locked = 1
+	},
+/turf/open/floor/almayer/test_floor4,
+/area/dark_was_the_night/hangar)
 "zG" = (
 /turf/closed/wall/unsc,
 /area/dark_was_the_night/upper_hallway)
@@ -14050,7 +14056,7 @@ UP
 cX
 UP
 bI
-Xt
+zE
 MN
 ht
 JQ
