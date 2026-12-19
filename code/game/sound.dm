@@ -442,6 +442,8 @@
 			// halo guns unsc
 			if("gun_ma5c")
 				sound = pick('sound/weapons/halo/gun_ma5c_1.ogg','sound/weapons/halo/gun_ma5c_2.ogg','sound/weapons/halo/gun_ma5c_3.ogg')
+			if("gun_ma5k")
+				sound = pick('sound/weapons/halo/ma5k/gun_ma5k_full_1.ogg','sound/weapons/halo/ma5k/gun_ma5k_full_2.ogg')
 			if("gun_ma5b")
 				sound = pick('sound/weapons/halo/ma5b/gun_ma5b_full_1.ogg', 'sound/weapons/halo/ma5b/gun_ma5b_full_2.ogg')
 			if("gun_m6c")
@@ -452,6 +454,8 @@
 				sound = pick('sound/weapons/halo/m6d/gun_m6d_1.ogg', 'sound/weapons/halo/m6d/gun_m6d_2.ogg', 'sound/weapons/halo/m6d/gun_m6d_3.ogg' ,'sound/weapons/halo/m6d/gun_m6d_4.ogg' ,'sound/weapons/halo/m6d/gun_m6d_5.ogg')
 			if("gun_srs99")
 				sound = pick('sound/weapons/halo/gun_srs99_1.ogg','sound/weapons/halo/gun_srs99_2.ogg','sound/weapons/halo/gun_srs99_3.ogg','sound/weapons/halo/gun_srs99_4.ogg')
+			if("gun_srs99_suppressed")
+				sound = pick('sound/weapons/halo/gun_srs99_suppressed.ogg')
 			if("gun_br55")
 				sound = pick('sound/weapons/halo/gun_br55_1.ogg','sound/weapons/halo/gun_br55_2.ogg','sound/weapons/halo/gun_br55_3.ogg','sound/weapons/halo/gun_br55_4.ogg')
 			if("gun_m90")
@@ -464,6 +468,10 @@
 				sound = pick('sound/weapons/halo/gun_socom_1.ogg', 'sound/weapons/halo/gun_socom_2.ogg', 'sound/weapons/halo/gun_socom_3.ogg', 'sound/weapons/halo/gun_socom_4.ogg')
 			if("gun_socom_smg")
 				sound = pick('sound/weapons/halo/gun_silenced_smg_1.ogg', 'sound/weapons/halo/gun_silenced_smg_2.ogg')
+			if("gun_m247")
+				sound = pick('sound/weapons/halo/m247/gun_m247_1.ogg', 'sound/weapons/halo/m247/gun_m247_2.ogg', 'sound/weapons/halo/m247/gun_m247_3.ogg')
+			if("gun_m247_burst")
+				sound = pick('sound/weapons/halo/m247/gun_m247_burst_1.ogg', 'sound/weapons/halo/m247/gun_m247_burst_2.ogg')
 			if("gun_missile_pod")
 				sound = pick('sound/weapons/halo/pelican_gun/missile_launch_1.ogg', 'sound/weapons/halo/pelican_gun/missile_launch_2.ogg', 'sound/weapons/halo/pelican_gun/missile_launch_3.ogg', 'sound/weapons/halo/pelican_gun/missile_launch_4.ogg')
 

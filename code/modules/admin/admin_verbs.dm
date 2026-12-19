@@ -211,6 +211,8 @@ GLOBAL_LIST_INIT(admin_verbs_server, list(
 	/client/proc/cmd_debug_del_all,
 	/datum/admins/proc/togglejoin,
 	/client/proc/toggle_cdn,
+	/client/proc/toggle_admin_only_observe, // RU-PVE ADDITION
+	/client/proc/toggle_require_command_roles, // RU-PVE ADDITION
 	/datum/admins/proc/toggle_intro,
 ))
 
@@ -379,14 +381,9 @@ GLOBAL_LIST_INIT(roundstart_mod_verbs, list(
 		add_verb(src, /client/proc/toggle_rappel_menu)
 		add_verb(src, /client/proc/toggle_fire_support_menu)
 		add_verb(src, /client/proc/gm_lighting)
-// HALO PVE EDIT - START - SHIPMAP LIGHTING VERB
-		add_verb(src, /client/proc/gm_shipmap_lighting)
-// HALO PVE EDIT - END
-		add_verb(src, /client/proc/toggle_droppod_menu)
-		add_verb(src, /client/proc/roll_dices) // RU-PVE STARTS
-		add_verb(src, /client/proc/toggle_admin_only_observe)
-		add_verb(src, /client/proc/disallow_to_join)
-		add_verb(src, /client/proc/allow_to_join) // RU-PVE ENDS
+		add_verb(src, /client/proc/disallow_to_join) // RU-PVE ADDITION
+		add_verb(src, /client/proc/allow_to_join) // RU-PVE ADDITION
+		add_verb(src, /client/proc/toggle_droppod_menu) // HALO PVE EDIT
 	if(CLIENT_HAS_RIGHTS(src, R_SERVER))
 		add_verb(src, GLOB.admin_verbs_server)
 	if(CLIENT_HAS_RIGHTS(src, R_DEBUG))
@@ -432,12 +429,10 @@ GLOBAL_LIST_INIT(roundstart_mod_verbs, list(
 		/client/proc/toggle_portrait,
 		/client/proc/toggle_intro,
 		/client/proc/gm_lighting,
-		/client/proc/gm_shipmap_lighting,
-		/client/proc/toggle_droppod_menu,
-		/client/proc/roll_dices, // RU-PVE STARTS
-		/client/proc/toggle_admin_only_observe,
-		/client/proc/disallow_to_join,
-		/client/proc/allow_to_join, // RU-PVE ENDS
+		/client/proc/gm_base_lighting,
+		/client/proc/disallow_to_join, // RU-PVE ADDITION
+		/client/proc/allow_to_join, // RU-PVE ADDITION
+		/client/proc/toggle_droppod_menu, // HALO PVE EDIT
 		GLOB.admin_verbs_admin,
 		GLOB.admin_verbs_ban,
 		GLOB.admin_verbs_minor_event,
@@ -699,6 +694,19 @@ GLOBAL_LIST_INIT(roundstart_mod_verbs, list(
 		to_chat(usr, SPAN_BOLDNOTICE("You disabled admin stealth mode."))
 
 	prefs.save_preferences()
+
+GLOBAL_VAR_INIT(require_command_roles, TRUE)
+
+/client/proc/toggle_require_command_roles()
+	set name = "Toggle Require Command Roles"
+	set category = "Server"
+	if(!check_rights(R_SERVER))
+		return
+	GLOB.require_command_roles = !GLOB.require_command_roles
+	message_admins("[key_name_admin(usr)] toggled required command roles for round start [GLOB.require_command_roles ? "ON" : "OFF"].")
+	log_admin("[key_name(usr)] toggled required command roles for round start [GLOB.require_command_roles ? "ON" : "OFF"].")
+
+// RU-PVE END
 
 #undef MAX_WARNS
 #undef AUTOBANTIME

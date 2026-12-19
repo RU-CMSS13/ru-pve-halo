@@ -163,6 +163,8 @@
 #define TRAIT_TEMPORARILY_MUTED "temporarily_muted"
 /// Mob wont get hit by stray projectiles
 #define TRAIT_NO_STRAY "trait_no_stray"
+/// Too wounded to stand, but still conscious: can crawl and slowly use things
+#define TRAIT_WOUNDED_DOWN "wounded_down"
 
 // SPECIES TRAITS
 /// Knowledge of Yautja technology
@@ -247,6 +249,8 @@
 #define TRAIT_IRON_TEETH "t_iron_teeth"
 /// When the mob is hiding near a wall
 #define TRAIT_WALL_HIDING "t_wall_hiding"
+/// When someone is in an open-topped vehicle.
+#define TRAIT_IN_OPEN_VEHICLE "t_in_open_vehicle"
 
 // -- ability traits --
 /// Xenos with this trait cannot have plasma transfered to them
@@ -328,6 +332,7 @@ GLOBAL_LIST_INIT(mob_traits, list(
 	TRAIT_IN_TUTORIAL,
 	TRAIT_SPEC_KIT,
 	TRAIT_SPEC_VENDOR,
+	TRAIT_IN_OPEN_VEHICLE,
 ))
 
 /*
@@ -342,6 +347,7 @@ GLOBAL_LIST_INIT(traits_by_type, list(
 		"TRAIT_INCAPACITATED" = TRAIT_INCAPACITATED,
 		"TRAIT_FLOORED" = TRAIT_FLOORED,
 		"TRAIT_DAZED" = TRAIT_DAZED,
+		"TRAIT_WOUNDED_DOWN" = TRAIT_WOUNDED_DOWN,
 		"TRAIT_UNDENSE" = TRAIT_UNDENSE,
 		"TRAIT_YAUTJA_TECH" = TRAIT_YAUTJA_TECH,
 		"TRAIT_COV_TECH" = TRAIT_COV_TECH,
@@ -370,6 +376,7 @@ GLOBAL_LIST_INIT(traits_by_type, list(
 		"TRAIT_CLOAKED" = TRAIT_CLOAKED,
 		"TRAIT_SPEC_KIT" = TRAIT_SPEC_KIT,
 		"TRAIT_SPEC_VENDOR" = TRAIT_SPEC_VENDOR,
+		"TRAIT_IN_OPEN_VEHICLE" = TRAIT_IN_OPEN_VEHICLE,
 	),
 //	/mob/living/carbon/human = list(
 //	),
@@ -487,6 +494,10 @@ GLOBAL_LIST(trait_name_map)
 #define LYING_DOWN_TRAIT "lying-down"
 /// trait associated to a stat value or range of
 #define STAT_TRAIT "stat"
+/// trait source for being in hardcrit
+#define CRIT_TRAIT "crit"
+/// trait source for being in horrible pain
+#define PAIN_TRAIT "pain"
 /// trait effect related to the queen ovipositor
 #define OVIPOSITOR_TRAIT "ovipositor"
 /// trait associated to being held in a chokehold

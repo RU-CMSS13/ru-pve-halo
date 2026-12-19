@@ -26,6 +26,7 @@
 	var/ui_acti = "EAST-2:26,1:5"
 	var/ui_movi = "EAST-3:24,1:5"
 	var/ui_zonesel = "EAST-1:28,1:5"
+	var/ui_important_action = "WEST:6,4:11"
 
 	//Gun buttons
 	var/ui_gun1 = "EAST-2:26,3:7"
@@ -44,9 +45,6 @@
 	//layer change
 	var/ui_layer_up = "EAST-2:8,2:4"
 	var/ui_layer_down = "EAST-2:8,2:4"
-
-	//dice
-	var/ui_roll_dice = "EAST-2:8,2:4"
 
 	// RU-PVE ADDITION END
 

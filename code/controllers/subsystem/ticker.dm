@@ -162,7 +162,6 @@ SUBSYSTEM_DEF(ticker)
 	return TRUE
 
 /datum/controller/subsystem/ticker/proc/setup()
-	to_chat(world, SPAN_BOLDNOTICE("Enjoy the game!"))
 	var/init_start = world.timeofday
 	//Create and announce mode
 	mode = config.pick_mode(GLOB.master_mode)
@@ -182,6 +181,14 @@ SUBSYSTEM_DEF(ticker)
 		GLOB.RoleAuthority.reset_roles()
 		return FALSE
 
+	// RU-PVE START
+	if(!bypass_checks && !mode.check_command_roles())
+		to_chat(world, SPAN_BOLDNOTICE("No player was found for command roles, returning to the lobby..."))
+		QDEL_NULL(mode)
+		GLOB.RoleAuthority.reset_roles()
+		return FALSE
+	// RU-PVE END
+
 	CHECK_TICK
 	if(!mode.pre_setup() && !bypass_checks)
 		QDEL_NULL(mode)
@@ -189,6 +196,8 @@ SUBSYSTEM_DEF(ticker)
 		GLOB.RoleAuthority.reset_roles()
 		return FALSE
 
+
+	to_chat(world, SPAN_BOLDNOTICE("Enjoy the game!")) // RU-PVE EDIT
 	CHECK_TICK
 	mode.announce()
 	if(mode.taskbar_icon)
@@ -409,7 +418,9 @@ SUBSYSTEM_DEF(ticker)
 
 /datum/controller/subsystem/ticker/proc/send_tip_of_the_round()
 	var/message
-	var/tip_file = pick("strings/pvetips.txt")
+// HALO PVE EDIT - START - HALO SPECIFIC ROUND TIPS
+	var/tip_file = pick("strings/halotips.txt")
+// HALO PVE EDIT - END
 	var/list/tip_list = file2list(tip_file)
 	if(length(tip_file))
 		message = pick(tip_list)
